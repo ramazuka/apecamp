@@ -18,3 +18,16 @@ npm install -g omniroute
 omniroute serve --no-open --headless --no-tray   # API en http://localhost:20128/v1
 omniroute doctor
 ```
+
+En una sesión cloud del entorno "Repositorio Apecamp" basta con:
+
+```bash
+scripts/omniroute-start.sh   # levanta el servidor y conecta OpenRouter
+```
+
+La API key de OpenRouter está guardada como network secret del entorno (host `openrouter.ai`): el proxy la inyecta y no hace falta escribirla. El servidor escucha solo en `127.0.0.1` y sin API key propia. Ejemplo:
+
+```bash
+curl http://127.0.0.1:20128/v1/chat/completions -H 'Content-Type: application/json' \
+  -d '{"model":"openrouter/liquid/lfm-3-1.7b:free","messages":[{"role":"user","content":"hola"}]}'
+```
